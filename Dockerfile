@@ -22,9 +22,12 @@ COPY . .
 # 5. EXPOSER LE PORT
 # Informe Docker que le conteneur écoute sur le port 8000.
 # (Note: l'accès réel est géré par la section ports dans docker-compose.yml)
+
+
+# 5. EXPOSER LE PORT (Render utilise dynamiquement $PORT)
 EXPOSE 8000
 
-# 6. COMMANDE DE DÉMARRAGE PAR DÉFAUT (Optionnel)
-# Bien que le `docker-compose.yml` utilise la commande `command:` pour le développement
-# avec --reload, il est bon de définir une commande de démarrage par défaut pour la production.
-# CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
+# 6. COMMANDE DE DÉMARRAGE
+# On utilise la variable d'environnement PORT fournie par Render. 
+# Si elle n'existe pas (en local), on utilise 8000 par défaut.
+CMD ["sh", "-c", "uvicorn app:app --host 0.0.0.0 --port ${PORT:-8000}"]
