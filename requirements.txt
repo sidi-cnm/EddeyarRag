@@ -1,0 +1,21 @@
+# Framework API REST
+fastapi
+uvicorn[standard]
+
+# Framework d'Orchestration RAG
+langchain
+langchain-mistralai  # << CORRECTION: Remplacé langchain-openai par langchain-mistralai  # Utilisé par LangChain pour les modèles OpenAI (Embedding et LLM)
+
+# Connexion aux données source (MongoDB)
+pymongo
+
+# Base de Données Vectorielle
+qdrant-client
+
+# Validation des données/modélisation
+pydantic
+
+# Autres dépendances
+requests
+
+apscheduler

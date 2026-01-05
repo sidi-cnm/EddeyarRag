@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  rag_service:
+    build: .
+    container_name: eddeyar_rag_api
+    ports:
+      - "8000:8000"
+    environment:
+      MONGODB_URI: "${MONGODB_URI}" 
+      # Ici, l'URL sera celle fournie par Qdrant Cloud (ex: https://xxx.aws.cloud.qdrant.io)
+      QDRANT_URL: "${QDRANT_URL}"
+      # Il faudra ajouter la clé API fournie par le Cloud
+      QDRANT_API_KEY: "${QDRANT_API_KEY}"
+      
+      MISTRAL_API_KEY: "${MISTRAL_API_KEY}" 
+      LLM_MODEL_NAME: "mistral-large" 
+      EMBEDDING_MODEL_NAME: "mistral-embed" 
+      
+    # On supprime "depends_on: qdrant" car Qdrant est maintenant externe
+    command: uvicorn app:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - .:/app
+
+# On supprime aussi la section volumes locale de Qdrant
